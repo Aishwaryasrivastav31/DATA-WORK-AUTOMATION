@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel - Theo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            background-color: #2C2F33;
+        }
+
+        .sidebar {
+        width: 270px;
+        background: linear-gradient(135deg, #23272A, #1E1E1E);
+        color: white;
+        height: 100vh;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 4px 0px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar h2 {
+        text-align: left;
+        font-size: 22px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar a {
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        padding: 14px;
+        border-radius: 8px;
+        transition: all 0.3s ease-in-out;
+        font-size: 16px;
+        font-weight: 500;
+        position: relative;
+    }
+
+    .sidebar a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(5px);
+    }
+
+    .sidebar a i {
+        margin-right: 12px;
+        font-size: 18px;
+    }
+
+    .sidebar a.active {
+        background: rgba(255, 255, 255, 0.2);
+        border-left: 4px solid #FFD700;
+        padding-left: 18px;
+    }
+
+    .sidebar a:after {
+        content: "";
+        position: absolute;
+        left: -10px;
+        width: 5px;
+        height: 5px;
+        background: #FFD700;
+        border-radius: 50%;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .sidebar a.active:after,
+    .sidebar a:hover:after {
+        opacity: 1;
+    }
+
+        .workspace {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #F4F4F4;
+        }
+
+        .workspace-content {
+            width: 80%;
+            height: 80vh;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .workflow-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background: linear-gradient(135deg, #ffffff, #f4f4f4);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.card i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #2C2F33;
+}
+.upload-container {
+        text-align: center;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        max-width: 500px;
+        margin: auto;
+    }
+
+    .upload-container h2 {
+        font-size: 22px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .upload-box {
+        border: 2px dashed #007BFF;
+        padding: 20px;
+        cursor: pointer;
+        border-radius: 8px;
+        background: #F8F9FA;
+        transition: 0.3s;
+    }
+
+    .upload-box:hover {
+        background: #E9ECEF;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+
+    .convert-btn {
+        background: #28A745;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .convert-btn:hover {
+        background: #218838;
+    }
+
+    .status-msg {
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    .progress-bar {
+        width: 0%;
+        height: 6px;
+        background: #007BFF;
+        margin-top: 10px;
+        border-radius: 4px;
+        transition: width 2s ease-in-out;
+    }
+
+    .download-btn {
+        display: none;
+        background: #FFC107;
+        color: black;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    .download-btn:hover {
+        background: #E0A800;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+    <h2>Theo</h2>
+    <a id="new-thread"><i class="fas fa-plus"></i> New Project</a>
+    <a href="#"><i class="fas fa-book"></i> Resources</a>
+    <a href="#"><i class="fas fa-book-open"></i> Documentation</a>
+    <a id="data-integration"><i class="fas fa-database"></i> Data Integration</a>
+    <a href="#"><i class="fas fa-chart-line"></i> Data Analytics</a>
+    <a id="data-preprocessing"><i class="fas fa-database"></i> Data Preprocessing</a>
+    <a id="feature-selection"><i class="fas fa-filter"></i> Feature Selection</a>
+    <a href="#"><i class="fas fa-chart-bar"></i> Data Visualization</a>
+    <a href="#"><i class="fas fa-flask"></i> Models Lab</a>
+    <a href="#"><i class="fas fa-user-cog"></i> Account & Billing</a>
+    <a href="#"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+</div>
+
+<script>
+    // Attach event listeners after DOM content is loaded
+    document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("new-thread").addEventListener("click", loadNewThread);
+        document.getElementById("data-integration").addEventListener("click", Integration);
+        document.getElementById("data-preprocessing").addEventListener("click", Preprocessing);
+        document.getElementById("feature-selection").addEventListener("click", FeatureSelection);
+    });
+
+    function loadNewThread() {
+        console.log("New Project Clicked");
+        // Add your function logic here
+    }
+
+    function Integration() {
+        console.log("Data Integration Clicked");
+        // Add your function logic here
+    }
+
+    function Preprocessing() {
+        console.log("Data Preprocessing Clicked");
+        // Add your function logic here
+    }
+
+    function FeatureSelection() {
+        console.log("Feature Selection Clicked");
+        // Add your function logic here
+    }
+</script>
+
+    <div class="workspace">
+        <div class="workspace-content" id="workspace-content">
+            Your Workspace
+        </div>
+    </div>
+
+   
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script>
+
+        function loadNewThread() {
+            document.getElementById('workspace-content').innerHTML = `
+                <h1>What do you want to analyze today?</h1>
+               
+                </div>
+                <div class="workflow-cards">
+                    <div class="card"><i class="fas fa-chart-bar"></i> Quick Visualization</div>
+                    <div class="card"><i class="fas fa-sliders-h"></i> Data Cleaner</div>
+                    <div class="card"><i class="fas fa-chart-line"></i> Significance Testing</div>
+                    <div class="card"><i class="fas fa-wave-square"></i> Time Series Analysis</div>
+                     <div class="card"><i class="fas fa-database"></i> Data Integration</div>
+                    <div class="card"><i class="fas fa-filter"></i>  Feature Selection</div>
+                    <div class="card"><i class="fas fa-chart-area"></i> Descriptive Analysis</div>
+<div class="card"><i class="fas fa-lightbulb"></i> Prescriptive Analysis</div>
+                </div>
+            `;
+        }
+
+        function Integration() {
+            document.getElementById('workspace-content').innerHTML = `
+                <h1>What conversion do you want to perform today?</h1>
+               
+                </div>
+                <div class="workflow-cards">
+                       <div class="card" onclick="loadPDFtoExcelWorkflow()"><i class="fas fa-file-excel"></i> PDF to Excel</div>
+    <div class="card"><i class="fas fa-file-pdf"></i> Excel to PDF</div>
+    <div class="card"><i class="fas fa-file-code"></i> CSV to JSON</div>
+      <div class="card"><i class="fas fa-file-csv"></i> JSON to CSV</div>
+    <div class="card"><i class="fas fa-file-excel"></i> JSON to Excel</div>
+    <div class="card"><i class="fas fa-file-excel"></i> Excel to JSON</div>
+  
+    <div class="card"><i class="fas fa-file-excel"></i> Excel to CSV</div>
+    <div class="card"><i class="fas fa-file-csv"></i> CSV to Excel</div>
+            `;
+        }
+     
+        function loadPDFtoExcelWorkflow() {
+    document.getElementById('workspace-content').innerHTML = `
+        <h2>Convert PDF to Excel</h2>
+        <p>Select a PDF file to extract data and convert it into an Excel format.</p>
+        <br>
+        
+        <label class="upload-box" for="pdfUpload">
+            <i class="fas fa-file-upload"></i> Click to Upload PDF
+        </label><br>
+        <input type="file" id="pdfUpload" accept="application/pdf" style="display: none;" onchange="displayFileName()">
+        <p id="fileName" class="file-name"></p> 
+
+        <br>
+        <button class="convert-btn" onclick="convertPDFtoExcel()">Start Conversion</button>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <p class="status-msg" id="conversionStatus"></p>
+
+        <button class="download-btn" id="downloadBtn" style="display: none;" onclick="downloadFile()">Download Excel File</button>
+    `;
+}
+
+function displayFileName() {
+    let fileInput = document.getElementById('pdfUpload');
+    let fileNameDisplay = document.getElementById('fileName');
+
+    if (fileInput.files.length > 0) {
+        fileNameDisplay.innerHTML = `<span style='color: #007BFF;'>📄 ${fileInput.files[0].name}</span>`;
+    } else {
+        fileNameDisplay.innerHTML = "";
+    }
+}
+
+async function convertPDFtoExcel() {
+    let fileInput = document.getElementById('pdfUpload');
+    let statusText = document.getElementById('conversionStatus');
+    let progressBar = document.getElementById('progressBar');
+    let downloadBtn = document.getElementById('downloadBtn');
+
+    if (fileInput.files.length === 0) {
+        statusText.innerHTML = "<span style='color: red;'>❌ Please upload a PDF file first.</span>";
+        return;
+    }
+    function Preprocessing() {
+    document.getElementById('workspace-content').innerHTML = `
+        <h1>Data Preprocessing Tasks</h1>
+        <div class="workflow-cards">
+            <div class="card"><i class="fas fa-magic"></i> Handle Missing Values</div>
+            <div class="card"><i class="fas fa-sort-numeric-up"></i> Normalize Data</div>
+            <div class="card"><i class="fas fa-chart-bar"></i> Feature Scaling</div>
+            <div class="card"><i class="fas fa-filter"></i> Remove Outliers</div>
+            <div class="card"><i class="fas fa-database"></i> Encode Categorical Data</div>
+            <div class="card"><i class="fas fa-compress"></i> Reduce Dimensionality</div>
+        </div>
+        <a onclick="Integration()"><i class="fas fa-arrow-left"></i> Back to Conversions</a>
+    `;
+}
+
+    statusText.innerHTML = "<span style='color: blue;'>⏳ Extracting data from PDF... Please wait.</span>";
+    progressBar.style.width = "0%";
+    progressBar.style.background = "#007BFF";
+    downloadBtn.style.display = "none";
+
+    let file = fileInput.files[0];
+    let reader = new FileReader();
+
+    reader.onload = async function () {
+        let pdfData = new Uint8Array(reader.result);
+        let pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+        let extractedData = [["Page", "Extracted Text"]];
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            let page = await pdf.getPage(pageNum);
+            let textContent = await page.getTextContent();
+            let pageText = textContent.items.map(item => item.str).join(" ");
+
+            extractedData.push([`Page ${pageNum}`, pageText]); // Each row contains text from a page
+        }
+
+        generateExcel(extractedData);
+
+        statusText.innerHTML = "<span style='color: green;'>✅ Conversion successful! Your file is ready.</span>";
+        progressBar.style.background = "#28A745";
+        progressBar.style.width = "100%";
+        downloadBtn.style.display = "block";
+    };
+
+    reader.readAsArrayBuffer(file);
+}
+
+function generateExcel(data) {
+    let wb = XLSX.utils.book_new();
+    let ws = XLSX.utils.aoa_to_sheet(data);
+    XLSX.utils.book_append_sheet(wb, ws, "Extracted Data");
+
+    // Save Excel File
+    XLSX.writeFile(wb, "converted_file.xlsx");
+}
+
+
+
+    </script>
+</body>
+</html>
